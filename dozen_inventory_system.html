@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Professional Dozen & Excess Inventory System</title>
+<style>
+body{
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#1e3c72,#2a5298);
+    margin:0;
+    padding:40px;
+}
+
+.container{
+    background:white;
+    max-width:900px;
+    margin:auto;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+input{
+    padding:10px;
+    font-size:16px;
+    margin:5px;
+    width:200px;
+}
+
+button{
+    padding:10px 20px;
+    font-size:15px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    margin:5px;
+}
+
+.addBtn{
+    background:#28a745;
+    color:white;
+}
+
+.printBtn{
+    background:#007bff;
+    color:white;
+}
+
+.downloadBtn{
+    background:#6c757d;
+    color:white;
+}
+
+button:hover{
+    opacity:0.9;
+}
+
+table{
+    width:100%;
+    margin-top:20px;
+    border-collapse:collapse;
+}
+
+th, td{
+    padding:12px;
+    border:1px solid #ddd;
+    text-align:center;
+}
+
+th{
+    background:#1e3c72;
+    color:white;
+}
+
+.summary{
+    margin-top:20px;
+    font-weight:bold;
+    font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="printArea">
+    <h1>Dozen & Excess Inventory System</h1>
+
+    <input type="text" id="productName" placeholder="Enter Product Name">
+    <input type="number" id="quantity" placeholder="Enter Quantity">
+    <button class="addBtn" onclick="addProduct()">Add Product</button>
+    <button class="printBtn" onclick="printPage()">Print</button>
+    <button class="downloadBtn" onclick="downloadFile()">Download System</button>
+
+    <table id="inventoryTable">
+        <tr>
+            <th>Product</th>
+            <th>Total Quantity</th>
+            <th>Dozen</th>
+            <th>Excess</th>
+        </tr>
+    </table>
+
+    <div class="summary" id="summary"></div>
+</div>
+
+<script>
+let totalProducts = 0;
+let grandTotalQty = 0;
+
+function addProduct(){
+    let name = document.getElementById("productName").value.trim();
+    let qty = parseInt(document.getElementById("quantity").value);
+
+    if(name === "" || isNaN(qty) || qty < 0){
+        alert("Please enter valid product name and quantity!");
+        return;
+    }
+
+    let dozen = Math.floor(qty / 12);
+    let excess = qty % 12;
+
+    let table = document.getElementById("inventoryTable");
+    let row = table.insertRow();
+
+    row.insertCell(0).innerHTML = name;
+    row.insertCell(1).innerHTML = qty;
+    row.insertCell(2).innerHTML = dozen;
+    row.insertCell(3).innerHTML = excess;
+
+    totalProducts++;
+    grandTotalQty += qty;
+
+    document.getElementById("summary").innerHTML =
+        "Total Products: " + totalProducts +
+        " | Grand Total Quantity: " + grandTotalQty;
+
+    document.getElementById("productName").value = "";
+    document.getElementById("quantity").value = "";
+}
+
+function printPage(){
+    window.print();
+}
+
+function downloadFile(){
+    let content = document.documentElement.outerHTML;
+    let blob = new Blob([content], {type:"text/html"});
+    let link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "Dozen_Excess_Inventory_System.html";
+    link.click();
+}
+</script>
+
+</body>
+</html>
